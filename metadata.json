@@ -1,0 +1,6 @@
+{
+  "name": "MY WISHLIST — Новогодний вишлист",
+  "description": "Уютный новогодний вишлист для друзей и семьи с бронированием подарков в реальном времени.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
