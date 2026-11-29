@@ -106,6 +106,12 @@ export const WISHES: WishItem[] = [
     title: 'Пазлы',
     url: 'https://www.wildberries.ru/catalog/143246707/detail.aspx',
   },
+  {
+    id: 'wb-11',
+    category: 'wb',
+    title: 'Подушка Fengur Наволочка декоративная',
+    url: 'https://www.wildberries.ru/catalog/1241553136/detail.aspx?size=1826158428',
+  },
 
   // --- OZON ---
   {
@@ -148,7 +154,7 @@ export const WISHES: WishItem[] = [
     id: 'ozon-7',
     category: 'ozon',
     title: 'Лягушка',
-    url: 'https://ozon.ru/t/6lK7fO6',
+    url: 'https://ozon.ru/t/p8zWDO0',
   },
   {
     id: 'ozon-8',
@@ -173,6 +179,18 @@ export const WISHES: WishItem[] = [
     category: 'ozon',
     title: 'Крем для рук',
     url: 'https://ozon.ru/t/bmJNej6',
+  },
+  {
+    id: 'ozon-12',
+    category: 'ozon',
+    title: 'Обвес на сумку',
+    url: 'https://ozon.ru/t/g5H1E3H',
+  },
+  {
+    id: 'ozon-13',
+    category: 'ozon',
+    title: 'Магниты на холодильник',
+    url: 'https://ozon.ru/t/WAI4iJW',
   },
 
   // --- Прочие хотелки ---

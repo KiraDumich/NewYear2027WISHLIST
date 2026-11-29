@@ -11,10 +11,17 @@ interface SupabasePublicConfig {
   anonKey: string;
 }
 
+function sanitizeSupabaseUrl(raw: string): string {
+  const trimmed = raw.trim().replace(/^["']|["']$/g, '').trim();
+  const match = trimmed.match(/https?:\/\/[^\s\]\)"']+/i);
+  return match ? match[0].replace(/\/+$/, '') : trimmed;
+}
+
 function isValidSupabaseConfig(url: string, anonKey: string): boolean {
   return Boolean(
     url &&
       anonKey &&
+      /^https?:\/\//i.test(url) &&
       !url.includes('YOUR_PROJECT_ID') &&
       !anonKey.includes('YOUR_SUPABASE_ANON_KEY')
   );
@@ -30,8 +37,13 @@ function createConfiguredClient(url: string, anonKey: string): SupabaseClient {
   });
 }
 
-const buildTimeUrl = ((import.meta.env.VITE_SUPABASE_URL as string | undefined) ?? '').trim();
-const buildTimeKey = ((import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined) ?? '').trim();
+const buildTimeUrl = sanitizeSupabaseUrl(
+  (import.meta.env.VITE_SUPABASE_URL as string | undefined) ?? ''
+);
+const buildTimeKey = ((import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined) ?? '')
+  .trim()
+  .replace(/^["']|["']$/g, '')
+  .trim();
 
 let cachedClient: SupabaseClient | null = isValidSupabaseConfig(buildTimeUrl, buildTimeKey)
   ? createConfiguredClient(buildTimeUrl, buildTimeKey)
@@ -61,8 +73,8 @@ export async function getSupabaseClient(): Promise<SupabaseClient | null> {
           return null;
         }
         const data = (await response.json()) as Partial<SupabasePublicConfig>;
-        const url = (data.url ?? '').trim();
-        const anonKey = (data.anonKey ?? '').trim();
+        const url = sanitizeSupabaseUrl(data.url ?? '');
+        const anonKey = (data.anonKey ?? '').trim().replace(/^["']|["']$/g, '').trim();
 
         if (!isValidSupabaseConfig(url, anonKey)) {
           return null;
